@@ -1,0 +1,30 @@
+Q4. SQL with Python
+
+CREATE TABLE batches (
+    batch_id INT PRIMARY KEY,
+    batch_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE interns (
+    intern_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    batch_id INT,
+    FOREIGN KEY (batch_id) REFERENCES batches(batch_id)
+);
+
+
+INSERT INTO batches (batch_id, batch_name) VALUES
+(1, 'Python Full Stack'),
+(2, 'Data Science');
+
+INSERT INTO interns (intern_id, name, batch_id) VALUES
+(101, 'Anil', 1),
+(102, 'Bhavya', 1),
+(103, 'Charan', 2);
+
+
+
+
+SELECT i.intern_id, i.name, b.batch_name
+FROM interns i
+INNER JOIN batches b ON i.batch_id = b.batch_id;
